@@ -1,0 +1,259 @@
+(() => {
+  "use strict";
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const body = document.body;
+
+  /* ---------------- Année dynamique ---------------- */
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  /* ---------------- Header au scroll ---------------- */
+  const header = document.getElementById("siteHeader");
+  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 40);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------------- Particules + lignes de code ---------------- */
+  const canvas = document.getElementById("particles");
+  if (canvas && !prefersReduced) {
+    const ctx = canvas.getContext("2d");
+    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dots = [];
+    let codeLines = [];
+    let accent = "none";
+    let raf = null;
+
+    const CODE_SNIPPETS = [
+      "{ }", "</>", "const", "let", "=>", "fn()", "if ()", "async",
+      "0110", "data", "render()", "import", "class", "#00A2FF", "#B300FF",
+      "for(;;)", "return", "new Scene()", "await", "++i"
+    ];
+
+    const accentColor = () => {
+      if (accent === "blue") return [0, 162, 255];
+      if (accent === "violet") return [179, 0, 255];
+      return null;
+    };
+
+    const resize = () => {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      w = rect.width;
+      h = rect.height;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      build();
+    };
+
+    const build = () => {
+      const dotCount = Math.min(90, Math.floor((w * h) / 16000));
+      dots = Array.from({ length: dotCount }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.4,
+        vx: (Math.random() - 0.5) * 0.22,
+        vy: (Math.random() - 0.5) * 0.22,
+        hue: Math.random() < 0.45 ? "blue" : Math.random() < 0.8 ? "violet" : "white",
+        alpha: Math.random() * 0.5 + 0.2
+      }));
+      const lineCount = Math.min(18, Math.floor(w / 90));
+      codeLines = Array.from({ length: lineCount }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        text: CODE_SNIPPETS[Math.floor(Math.random() * CODE_SNIPPETS.length)],
+        vy: -(Math.random() * 0.3 + 0.08),
+        size: Math.random() * 5 + 9,
+        hue: Math.random() < 0.5 ? "blue" : "violet",
+        alpha: Math.random() * 0.22 + 0.06
+      }));
+    };
+
+    const rgba = (hue, a) => {
+      const c = accentColor();
+      if (c && hue !== "white") return `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+      if (hue === "blue") return `rgba(0,162,255,${a})`;
+      if (hue === "violet") return `rgba(179,0,255,${a})`;
+      return `rgba(255,255,255,${a})`;
+    };
+
+    const tick = () => {
+      ctx.clearRect(0, 0, w, h);
+
+      for (const d of dots) {
+        d.x += d.vx;
+        d.y += d.vy;
+        if (d.x < -10) d.x = w + 10;
+        if (d.x > w + 10) d.x = -10;
+        if (d.y < -10) d.y = h + 10;
+        if (d.y > h + 10) d.y = -10;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = rgba(d.hue, d.alpha);
+        ctx.fill();
+      }
+
+      const linkDist = 120;
+      for (let i = 0; i < dots.length; i++) {
+        for (let j = i + 1; j < dots.length; j++) {
+          const a = dots[i], b = dots[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < linkDist) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = rgba(a.hue, 0.08 * (1 - dist / linkDist));
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      ctx.font = `500 12px "JetBrains Mono", monospace`;
+      for (const l of codeLines) {
+        l.y += l.vy;
+        if (l.y < -30) {
+          l.y = h + 30;
+          l.x = Math.random() * w;
+          l.text = CODE_SNIPPETS[Math.floor(Math.random() * CODE_SNIPPETS.length)];
+        }
+        ctx.font = `500 ${l.size}px "JetBrains Mono", monospace`;
+        ctx.fillStyle = rgba(l.hue, l.alpha);
+        ctx.fillText(l.text, l.x, l.y);
+      }
+
+      raf = requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      if (raf) { cancelAnimationFrame(raf); raf = null; }
+    };
+
+    window.__setHeroAccent = (value) => {
+      accent = value;
+      if (value === "none") start(); else start();
+    };
+
+    window.addEventListener("resize", resize);
+    resize();
+    start();
+    document.addEventListener("visibilitychange", () => {
+      document.hidden ? stop() : start();
+    });
+  }
+
+  /* ---------------- Système d'accent des accolades ---------------- */
+  const setAccent = (value) => {
+    body.dataset.accent = value;
+    if (typeof window.__setHeroAccent === "function") window.__setHeroAccent(value);
+  };
+
+  const bindBrace = (brace, accentValue, panelId) => {
+    if (!brace) return;
+    const panel = document.getElementById(panelId);
+    const label = brace.querySelector(".brace__label");
+
+    const activate = () => {
+      setAccent(accentValue);
+      brace.classList.add("is-active");
+      if (label) label.classList.add("is-visible");
+      if (panel) {
+        panel.classList.add("is-open");
+        brace.setAttribute("aria-expanded", "true");
+      }
+    };
+
+    const deactivate = () => {
+      setAccent("none");
+      brace.classList.remove("is-active");
+      if (label) label.classList.remove("is-visible");
+      if (panel) {
+        panel.classList.remove("is-open");
+        brace.setAttribute("aria-expanded", "false");
+      }
+    };
+
+    brace.addEventListener("mouseenter", activate);
+    brace.addEventListener("mouseleave", deactivate);
+    brace.addEventListener("focus", activate);
+    brace.addEventListener("blur", deactivate);
+
+    brace.addEventListener("click", (e) => {
+      const targetId = accentValue === "blue" ? "#expertises" : "#expertises";
+      const isOpen = panel && panel.classList.contains("is-open");
+      const isTouch = window.matchMedia("(hover: none)").matches;
+
+      if (isTouch && panel && !isOpen) {
+        e.preventDefault();
+        activate();
+        const siblings = document.querySelectorAll(".sig-panel.is-open, .brace.is-active, .sig-brace.is-active");
+        siblings.forEach((el) => {
+          if (el !== brace && el !== panel) {
+            el.classList.remove("is-open", "is-active");
+            if (el.classList.contains("brace") || el.classList.contains("sig-brace")) {
+              el.setAttribute("aria-expanded", "false");
+              const lbl = el.querySelector(".brace__label");
+              if (lbl) lbl.classList.remove("is-visible");
+            }
+          }
+        });
+        return;
+      }
+      deactivate();
+      document.querySelector(targetId).scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth" });
+    });
+  };
+
+  bindBrace(document.getElementById("braceLeft"), "blue", null);
+  bindBrace(document.getElementById("braceRight"), "violet", null);
+  bindBrace(document.getElementById("sigLeft"), "blue", "panelWebIa");
+  bindBrace(document.getElementById("sigRight"), "violet", "panel3dData");
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".sig-panel.is-open").forEach((p) => p.classList.remove("is-open"));
+      document.querySelectorAll(".brace.is-active, .sig-brace.is-active").forEach((b) => {
+        b.classList.remove("is-active");
+        b.setAttribute("aria-expanded", "false");
+        const lbl = b.querySelector(".brace__label");
+        if (lbl) lbl.classList.remove("is-visible");
+      });
+      setAccent("none");
+    }
+  });
+
+  /* ---------------- Révélation au scroll ---------------- */
+  const revealables = document.querySelectorAll(".reveal, .section-head, .sig-brace");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          if (entry.target.classList.contains("sig-brace")) {
+            entry.target.classList.add("is-drawn");
+          }
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+    revealables.forEach((el) => io.observe(el));
+  } else {
+    revealables.forEach((el) => el.classList.add("is-visible", "is-drawn"));
+  }
+
+  /* ---------------- Parallaxe légère du hero ---------------- */
+  const composition = document.getElementById("heroComposition");
+  if (composition && !prefersReduced && !window.matchMedia("(hover: none)").matches) {
+    const logo = document.getElementById("heroLogo");
+    window.addEventListener("mousemove", (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      composition.style.transform = `translate(${nx * 8}px, ${ny * 6}px)`;
+      if (logo) logo.style.rotate = `${nx * 1.2}deg`;
+    }, { passive: true });
+  }
+})();
