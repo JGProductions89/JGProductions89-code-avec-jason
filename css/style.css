@@ -492,6 +492,40 @@ body[data-accent="violet"] .hero__ring--reverse { animation-duration: 13s; borde
 .grad-blue { color: var(--bleu); text-shadow: 0 0 30px rgba(0,162,255,0.5); }
 .grad-violet { color: var(--violet); text-shadow: 0 0 30px rgba(179,0,255,0.5); }
 
+/* --- Titre façon logo : BLACK + Light + dégradé, accolades décoratives --- */
+
+.section-head__title--logo { position: relative; }
+.section-head__title .th-light {
+  font-weight: 300;
+  color: var(--gris);
+}
+.section-head__title .th-grad {
+  font-weight: 900;
+  background: linear-gradient(92deg, var(--bleu) 10%, var(--violet) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.section-head__title .th-brace {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.72em;
+  vertical-align: 0.08em;
+  margin: 0 0.18em;
+  opacity: 0.35;
+  transition: opacity 0.5s var(--ease), text-shadow 0.5s var(--ease);
+}
+.section-head__title .th-brace--open { color: var(--bleu); }
+.section-head__title .th-brace--close { color: var(--violet); }
+.section-head:hover .th-brace--open {
+  opacity: 1;
+  text-shadow: 0 0 14px rgba(0, 162, 255, 0.8);
+}
+.section-head:hover .th-brace--close {
+  opacity: 1;
+  text-shadow: 0 0 14px rgba(179, 0, 255, 0.8);
+}
+
 /* ---------------- INTERACTION SIGNATURE ---------------- */
 
 .signature {
