@@ -20,15 +20,22 @@
   </div>
 
   <header class="site-header" id="siteHeader">
-    <a class="site-header__brand" href="#hero">
-      <img src="assets/logo-code-avec-jason.jpg" alt="Logo CODE AVEC JASON" class="site-header__logo">
-      <span class="site-header__name">CODE<em>avec</em>JASON</span>
+    <div class="site-header__progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+    <a class="site-header__brand" href="#hero" aria-label="CODE AVEC JASON — retour au sommet">
+      <span class="site-header__brace" aria-hidden="true">{</span>
+      <img src="assets/logo-code-avec-jason.jpg" alt="" class="site-header__logo">
+      <span class="site-header__name">
+        <span class="site-header__code">CODE</span>
+        <span class="site-header__avec">avec</span>
+        <span class="site-header__jason">JASON</span>
+      </span>
+      <span class="site-header__brace site-header__brace--close" aria-hidden="true">}</span>
     </a>
     <nav class="site-header__nav" aria-label="Navigation principale">
-      <a href="#hero" data-nav-blue>{</a>
-      <a href="#expertises">Expertises</a>
-      <a href="#contact">Contact</a>
-      <a href="#hero" data-nav-violet>}</a>
+      <a href="#signature" class="site-header__link">Signature</a>
+      <a href="#expertises" class="site-header__link">Expertises</a>
+      <a href="#contact" class="site-header__link">Contact</a>
+      <a href="#contact" class="site-header__cta"><span aria-hidden="true">{</span> Démarrer <span aria-hidden="true">}</span></a>
     </nav>
   </header>
 

@@ -8,11 +8,36 @@
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  /* ---------------- Header au scroll ---------------- */
+  /* ---------------- Header au scroll + progression + lien actif ---------------- */
   const header = document.getElementById("siteHeader");
-  const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 40);
+  const progressBar = document.getElementById("scrollProgress");
+  const navLinks = Array.from(document.querySelectorAll(".site-header__link"));
+  const sections = navLinks
+    .map((link) => document.querySelector(link.getAttribute("href")))
+    .filter(Boolean);
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    header.classList.toggle("is-scrolled", y > 40);
+
+    if (progressBar) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = max > 0 ? `${Math.min(100, (y / max) * 100)}%` : "0%";
+    }
+
+    let currentId = null;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= window.innerHeight * 0.4) {
+        currentId = section.id;
+      }
+    }
+    navLinks.forEach((link) => {
+      link.classList.toggle("is-active", currentId === link.getAttribute("href").slice(1));
+    });
+  };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll, { passive: true });
 
   /* ---------------- Particules + lignes de code ---------------- */
   const canvas = document.getElementById("particles");
