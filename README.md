@@ -11,7 +11,16 @@ centrale et est intégré tel quel, sans remplacement ni déformation.
 - `assets/logo-code-avec-jason.jpg` — logo officiel (portrait original préservé)
 
 ## Lancer
-Ouvrir `index.html` dans un navigateur, ou servir le dossier :
+Ouvrir `index.html` dans un navigateur, ou servir le dossier.
+
+Avec **PowerShell 7** (Windows) :
+```powershell
+Start-Process .\index.html
+# ou un serveur local :
+python -m http.server 8000
+```
+
+Sous Linux / macOS :
 ```bash
 python3 -m http.server 8000
 ```

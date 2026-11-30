@@ -285,9 +285,9 @@
   const typedEl = document.getElementById("typedLine");
   if (typedEl) {
     const LINES = [
-      'const projet = new Collaboration("vous", "jason");',
-      'projet.statut = "ouvert"; // { WEB, IA, 3D, DATA }',
-      'await projet.envoyerIdée("jgproductions_inc@hotmail.com");'
+      '$projet = [Collaboration]::new("vous", "jason")',
+      '$projet | Open-Accolades -Domaines WEB, IA, 3D, DATA',
+      'Send-Idee -Vers "jgproductions_inc@hotmail.com" -Statut Ouvert'
     ];
     let lineIndex = 0;
     let charIndex = 0;
