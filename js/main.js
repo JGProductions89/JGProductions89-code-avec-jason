@@ -293,8 +293,29 @@
     let charIndex = 0;
     let deleting = false;
 
+    const escapeHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+    const colorize = (line) => {
+      const re = /("[^"]*")|(\[[^\]]+\])|(\$[A-Za-z\u00C0-\u00FF]+)|([A-Za-z\u00C0-\u00FF]+-[A-Za-z\u00C0-\u00FF]+)|(-[A-Za-z\u00C0-\u00FF]+)|(.)/g;
+      let out = "";
+      let m;
+      while ((m = re.exec(line)) !== null) {
+        if (m[1]) out += `<span class="terminal__tok-str">${escapeHtml(m[1])}</span>`;
+        else if (m[2]) out += `<span class="terminal__tok-type">${escapeHtml(m[2])}</span>`;
+        else if (m[3]) out += `<span class="terminal__tok-var">${escapeHtml(m[3])}</span>`;
+        else if (m[4]) out += `<span class="terminal__tok-cmd">${escapeHtml(m[4])}</span>`;
+        else if (m[5]) out += `<span class="terminal__tok-param">${escapeHtml(m[5])}</span>`;
+        else out += escapeHtml(m[6]);
+      }
+      return out;
+    };
+
     const renderLine = () => {
-      typedEl.textContent = LINES[lineIndex].slice(0, charIndex);
+      if (charIndex >= LINES[lineIndex].length) {
+        typedEl.innerHTML = colorize(LINES[lineIndex]);
+      } else {
+        typedEl.textContent = LINES[lineIndex].slice(0, charIndex);
+      }
     };
 
     const typeLoop = () => {
