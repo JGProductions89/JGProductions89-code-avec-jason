@@ -1051,6 +1051,141 @@ body[data-accent="violet"] .signature__logo { transform: scale(1.04) rotate(1deg
 .expertises__grid .reveal:nth-child(3) { transition-delay: 0.2s; }
 .expertises__grid .reveal:nth-child(4) { transition-delay: 0.3s; }
 
+/* ---------------- Toggle thème ---------------- */
+
+body {
+  transition: background-color 0.5s var(--ease), color 0.5s var(--ease);
+}
+
+.site-header__theme {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--bleu);
+  border: 1px solid rgba(0, 162, 255, 0.35);
+  background: var(--bleu-soft);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease), border-color 0.4s var(--ease), color 0.4s var(--ease), background 0.4s var(--ease);
+}
+.site-header__theme:hover {
+  transform: rotate(20deg) scale(1.1);
+  border-color: var(--violet);
+  color: var(--violet);
+  box-shadow: 0 0 18px rgba(179, 0, 255, 0.4), 0 0 36px rgba(0, 162, 255, 0.25);
+}
+
+/* ---------------- Mode lumière « éclair » ----------------
+   Fond blanc cassé, bleu et violet conservés, glows inversés,
+   le terminal reste sombre (console pwsh authentique).        */
+
+body.theme-light {
+  --noir: #f2f3f7;
+  --noir-2: #ffffff;
+  --blanc: #0b0b14;
+  --gris: rgba(11, 11, 20, 0.62);
+  --bordure: rgba(11, 11, 20, 0.13);
+  --bleu-soft: rgba(0, 162, 255, 0.1);
+  --violet-soft: rgba(179, 0, 255, 0.1);
+}
+
+body.theme-light ::selection { background: var(--violet); color: #ffffff; }
+
+body.theme-light .lighting__glow { opacity: 0.2; }
+body.theme-light[data-accent="blue"] .lighting__glow--blue { opacity: 0.5; }
+body.theme-light[data-accent="violet"] .lighting__glow--violet { opacity: 0.5; }
+
+body.theme-light .lighting__grid {
+  background-image:
+    linear-gradient(rgba(11, 11, 20, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 11, 20, 0.05) 1px, transparent 1px);
+}
+
+body.theme-light .site-header.is-scrolled {
+  background: rgba(242, 243, 247, 0.85);
+  box-shadow: 0 12px 40px rgba(11, 11, 20, 0.12);
+}
+body.theme-light .site-header__progress { background: rgba(11, 11, 20, 0.06); }
+body.theme-light .site-header__brand:hover { background: rgba(11, 11, 20, 0.04); }
+body.theme-light .site-header__logo { border-color: rgba(11, 11, 20, 0.15); }
+
+body.theme-light .hero__watermark { -webkit-text-stroke-color: rgba(11, 11, 20, 0.07); }
+body.theme-light[data-accent="blue"] .hero__watermark { -webkit-text-stroke-color: rgba(0, 162, 255, 0.25); }
+body.theme-light[data-accent="violet"] .hero__watermark { -webkit-text-stroke-color: rgba(179, 0, 255, 0.25); }
+
+body.theme-light .hero__logo {
+  border-color: rgba(11, 11, 20, 0.18);
+  box-shadow:
+    0 0 60px rgba(0, 162, 255, 0.3),
+    0 0 120px rgba(179, 0, 255, 0.2),
+    0 24px 60px rgba(11, 11, 20, 0.25);
+}
+body.theme-light[data-accent="blue"] .hero__logo {
+  box-shadow: 0 0 80px rgba(0, 162, 255, 0.55), 0 0 160px rgba(0, 162, 255, 0.3), 0 24px 60px rgba(11, 11, 20, 0.25);
+}
+body.theme-light[data-accent="violet"] .hero__logo {
+  box-shadow: 0 0 80px rgba(179, 0, 255, 0.55), 0 0 160px rgba(179, 0, 255, 0.3), 0 24px 60px rgba(11, 11, 20, 0.25);
+}
+
+body.theme-light .hero__tagline { color: rgba(11, 11, 20, 0.88); }
+body.theme-light .hero__scroll { border-color: rgba(11, 11, 20, 0.3); }
+body.theme-light .hero__scroll span { background: linear-gradient(var(--bleu), var(--violet)); }
+
+body.theme-light .signature { background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.75) 30%, rgba(255, 255, 255, 0.75) 70%, transparent); }
+body.theme-light .signature__mark { color: rgba(11, 11, 20, 0.88); }
+body.theme-light .signature__logo { border-color: rgba(11, 11, 20, 0.16); box-shadow: 0 0 44px rgba(0, 162, 255, 0.25), 0 0 88px rgba(179, 0, 255, 0.15); }
+body.theme-light[data-accent="blue"] .signature__logo { box-shadow: 0 0 60px rgba(0, 162, 255, 0.45); }
+body.theme-light[data-accent="violet"] .signature__logo { box-shadow: 0 0 60px rgba(179, 0, 255, 0.45); }
+
+body.theme-light .sig-card {
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 14px 44px rgba(11, 11, 20, 0.12);
+}
+body.theme-light .sig-card--blue { border-color: rgba(0, 162, 255, 0.45); }
+body.theme-light .sig-card--violet { border-color: rgba(179, 0, 255, 0.45); }
+body.theme-light .sig-card p { color: rgba(11, 11, 20, 0.72); }
+body.theme-light .sig-card__brace { opacity: 0.1; }
+
+body.theme-light .xp-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.55));
+  box-shadow: 0 10px 34px rgba(11, 11, 20, 0.08);
+}
+body.theme-light .xp-card::before {
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(0, 162, 255, 0.1), transparent 65%);
+}
+body.theme-light .xp-card--blue:hover {
+  background: linear-gradient(160deg, rgba(0, 162, 255, 0.08), rgba(255, 255, 255, 0.6));
+  box-shadow: 0 20px 60px rgba(0, 162, 255, 0.2);
+}
+body.theme-light .xp-card--violet:hover {
+  background: linear-gradient(160deg, rgba(179, 0, 255, 0.08), rgba(255, 255, 255, 0.6));
+  box-shadow: 0 20px 60px rgba(179, 0, 255, 0.2);
+}
+body.theme-light .xp-card__tags li { color: rgba(11, 11, 20, 0.6); }
+body.theme-light .xp-card__text { color: rgba(11, 11, 20, 0.72); }
+body.theme-light .xp-card--blue:hover .xp-card__tags li,
+body.theme-light .xp-card--violet:hover .xp-card__tags li { color: rgba(11, 11, 20, 0.85); }
+
+body.theme-light .contact__frame {
+  background:
+    radial-gradient(ellipse 70% 90% at 20% 0%, rgba(0, 162, 255, 0.1), transparent 60%),
+    radial-gradient(ellipse 70% 90% at 80% 100%, rgba(179, 0, 255, 0.1), transparent 60%),
+    rgba(255, 255, 255, 0.8);
+  box-shadow: 0 24px 70px rgba(11, 11, 20, 0.1);
+}
+body.theme-light .contact__cta { color: var(--blanc); }
+body.theme-light .contact__cta:hover { color: #ffffff; }
+body.theme-light .contact__email-link { color: rgba(11, 11, 20, 0.75); }
+body.theme-light .contact__email-link:hover { color: var(--bleu); }
+body.theme-light #copyEmail { color: rgba(11, 11, 20, 0.6); }
+body.theme-light #copyEmail:hover { color: var(--blanc); }
+
+body.theme-light .site-footer { background: rgba(242, 243, 247, 0.92); }
+body.theme-light .site-footer__copy { color: rgba(11, 11, 20, 0.45); }
+body.theme-light .site-footer__line { color: rgba(11, 11, 20, 0.9); }
+
 /* ---------------- Responsive ---------------- */
 
 @media (max-width: 860px) {

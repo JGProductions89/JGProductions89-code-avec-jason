@@ -8,6 +8,33 @@
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+  /* ---------------- Mode lumière « éclair » ---------------- */
+  const themeToggle = document.getElementById("themeToggle");
+  const THEME_KEY = "caj-theme";
+
+  const applyTheme = (theme) => {
+    const light = theme === "light";
+    body.classList.toggle("theme-light", light);
+    if (themeToggle) {
+      themeToggle.textContent = light ? "☾" : "☀";
+      themeToggle.setAttribute("aria-pressed", String(light));
+      themeToggle.setAttribute("aria-label", light ? "Revenir au thème sombre" : "Activer le mode lumière éclair");
+    }
+  };
+
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem(THEME_KEY); } catch (e) {}
+  const systemLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+  applyTheme(savedTheme || (systemLight ? "light" : "dark"));
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const next = body.classList.contains("theme-light") ? "dark" : "light";
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    });
+  }
+
   /* ---------------- Header au scroll + progression + lien actif ---------------- */
   const header = document.getElementById("siteHeader");
   const progressBar = document.getElementById("scrollProgress");
