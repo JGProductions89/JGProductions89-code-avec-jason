@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CODE AVEC JASON — WEB • IA • 3D • DATA</title>
+  <meta name="description" content="CODE AVEC JASON — Développement WEB, Intelligence Artificielle, 3D et DATA. L'accolade est la porte d'entrée.">
+  <link rel="icon" type="image/jpeg" href="assets/logo-code-avec-jason.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-accent="none">
+
+  <div class="lighting" aria-hidden="true">
+    <div class="lighting__glow lighting__glow--blue"></div>
+    <div class="lighting__glow lighting__glow--violet"></div>
+    <div class="lighting__grid"></div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="site-header__brand" href="#hero">
+      <img src="assets/logo-code-avec-jason.jpg" alt="Logo CODE AVEC JASON" class="site-header__logo">
+      <span class="site-header__name">CODE<em>avec</em>JASON</span>
+    </a>
+    <nav class="site-header__nav" aria-label="Navigation principale">
+      <a href="#hero" data-nav-blue>{</a>
+      <a href="#expertises">Expertises</a>
+      <a href="#contact">Contact</a>
+      <a href="#hero" data-nav-violet>}</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="hero">
+      <canvas id="particles" class="hero__particles" aria-hidden="true"></canvas>
+
+      <div class="hero__watermark" aria-hidden="true">CODE</div>
+
+      <div class="hero__composition" id="heroComposition">
+        <button class="brace brace--left" id="braceLeft" aria-label="Explorer WEB et IA" aria-expanded="false">
+          <svg viewBox="0 0 100 300" class="brace__svg" aria-hidden="true">
+            <path class="brace__path" d="M88 8 H48 V118 L18 150 L48 182 V292 H88"
+                  fill="none" stroke="currentColor" stroke-width="9"
+                  stroke-linecap="square" stroke-linejoin="miter"/>
+          </svg>
+          <span class="brace__label">WEB &amp; IA</span>
+        </button>
+
+        <figure class="hero__emblem">
+          <div class="hero__ring" aria-hidden="true"></div>
+          <div class="hero__ring hero__ring--reverse" aria-hidden="true"></div>
+          <img src="assets/logo-code-avec-jason.jpg" alt="Logo officiel CODE AVEC JASON — portrait illustré encadré d'accolades bleues et violettes" class="hero__logo" id="heroLogo">
+          <div class="hero__scanline" aria-hidden="true"></div>
+        </figure>
+
+        <button class="brace brace--right" id="braceRight" aria-label="Explorer 3D et DATA" aria-expanded="false">
+          <svg viewBox="0 0 100 300" class="brace__svg" aria-hidden="true">
+            <path class="brace__path" d="M12 8 H52 V118 L82 150 L52 182 V292 H12"
+                  fill="none" stroke="currentColor" stroke-width="9"
+                  stroke-linecap="square" stroke-linejoin="miter"/>
+          </svg>
+          <span class="brace__label">3D &amp; DATA</span>
+        </button>
+      </div>
+
+      <div class="hero__caption" id="heroCaption" aria-live="polite">
+        <p class="hero__tagline">Le code comme langage, la création comme signature.</p>
+        <p class="hero__hint" id="heroHint">Survolez une accolade pour ouvrir l'univers.</p>
+      </div>
+
+      <a class="hero__scroll" href="#signature" aria-label="Descendre vers l'interaction signature">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ================= INTERACTION SIGNATURE ================= -->
+    <section class="signature" id="signature">
+      <header class="section-head">
+        <p class="section-head__kicker">{ interaction signature }</p>
+        <h2 class="section-head__title">L'accolade est la <span class="grad-blue">navi</span><span class="grad-violet">gation</span></h2>
+        <p class="section-head__sub">Chaque accolade s'illumine et révèle un territoire d'expertise.</p>
+      </header>
+
+      <div class="signature__stage">
+        <button class="sig-brace sig-brace--left" id="sigLeft" aria-expanded="false" aria-controls="panelWebIa" aria-label="Révéler WEB et IA">
+          <svg viewBox="0 0 100 300" aria-hidden="true">
+            <path d="M88 8 H48 V118 L18 150 L48 182 V292 H88" fill="none" stroke="currentColor"
+                  stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/>
+          </svg>
+        </button>
+
+        <div class="signature__center">
+          <div class="signature__core" aria-hidden="true"></div>
+          <img src="assets/logo-code-avec-jason.jpg" alt="" class="signature__logo">
+          <p class="signature__mark">WEB <i>•</i> IA <i>•</i> 3D <i>•</i> DATA</p>
+        </div>
+
+        <button class="sig-brace sig-brace--right" id="sigRight" aria-expanded="false" aria-controls="panel3dData" aria-label="Révéler 3D et DATA">
+          <svg viewBox="0 0 100 300" aria-hidden="true">
+            <path d="M12 8 H52 V118 L82 150 L52 182 V292 H12" fill="none" stroke="currentColor"
+                  stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/>
+          </svg>
+        </button>
+
+        <div class="sig-panel sig-panel--left" id="panelWebIa" role="region" aria-label="Expertises WEB et IA">
+          <article class="sig-card sig-card--blue">
+            <span class="sig-card__brace">{</span>
+            <h3>WEB</h3>
+            <p>Sites et applications modernes, rapides et accessibles. Interfaces sur mesure, animations maîtrisées, expérience utilisateur soignée.</p>
+          </article>
+          <article class="sig-card sig-card--blue">
+            <span class="sig-card__brace">{</span>
+            <h3>IA</h3>
+            <p>Intégration d'intelligences artificielles : assistants, agents, automatisation et modèles génératifs au service de vos projets.</p>
+          </article>
+        </div>
+
+        <div class="sig-panel sig-panel--right" id="panel3dData" role="region" aria-label="Expertises 3D et DATA">
+          <article class="sig-card sig-card--violet">
+            <span class="sig-card__brace">}</span>
+            <h3>3D</h3>
+            <p>Expériences immersives en temps réel : WebGL, scènes interactives, produits configurables et univers visuels en trois dimensions.</p>
+          </article>
+          <article class="sig-card sig-card--violet">
+            <span class="sig-card__brace">}</span>
+            <h3>DATA</h3>
+            <p>Données transformées en décisions : visualisation, tableaux de bord et pipelines qui rendent l'information lisible et actionnable.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERTISES ================= -->
+    <section class="expertises" id="expertises">
+      <header class="section-head">
+        <p class="section-head__kicker">{ les quatre territoires }</p>
+        <h2 class="section-head__title">Quatre expertises, <span class="grad-blue">un</span> <span class="grad-violet">langage</span></h2>
+      </header>
+
+      <div class="expertises__grid">
+        <article class="xp-card xp-card--blue reveal">
+          <div class="xp-card__brace" aria-hidden="true"><span>{</span><span>}</span></div>
+          <p class="xp-card__index">01</p>
+          <h3>WEB</h3>
+          <p class="xp-card__text">Développement front-end et intégration complète : HTML sémantique, CSS moderne, JavaScript, frameworks et animations performantes.</p>
+          <ul class="xp-card__tags">
+            <li>Interfaces</li><li>Performance</li><li>Accessibilité</li>
+          </ul>
+        </article>
+
+        <article class="xp-card xp-card--blue reveal">
+          <div class="xp-card__brace" aria-hidden="true"><span>{</span><span>}</span></div>
+          <p class="xp-card__index">02</p>
+          <h3>IA</h3>
+          <p class="xp-card__text">Conception d'outils intelligents : chatbots, agents, automatisation de tâches et intégration de modèles génératifs dans vos produits.</p>
+          <ul class="xp-card__tags">
+            <li>Assistants</li><li>Automatisation</li><li>Génératif</li>
+          </ul>
+        </article>
+
+        <article class="xp-card xp-card--violet reveal">
+          <div class="xp-card__brace" aria-hidden="true"><span>{</span><span>}</span></div>
+          <p class="xp-card__index">03</p>
+          <h3>3D</h3>
+          <p class="xp-card__text">Scènes temps réel et univers immersifs : WebGL, Three.js, interactions 3D fluides et identités visuelles en profondeur.</p>
+          <ul class="xp-card__tags">
+            <li>WebGL</li><li>Temps réel</li><li>Immersif</li>
+          </ul>
+        </article>
+
+        <article class="xp-card xp-card--violet reveal">
+          <div class="xp-card__brace" aria-hidden="true"><span>{</span><span>}</span></div>
+          <p class="xp-card__index">04</p>
+          <h3>DATA</h3>
+          <p class="xp-card__text">Mise en valeur de la donnée : visualisations claires, tableaux de bord dynamiques et traitements qui éclairent la décision.</p>
+          <ul class="xp-card__tags">
+            <li>Visualisation</li><li>Dashboards</li><li>Pipelines</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="contact" id="contact">
+      <div class="contact__frame reveal">
+        <p class="contact__kicker">{ prochaine ligne de code }</p>
+        <h2 class="contact__title">Écrivons la suite<br><span class="grad-blue">ensemble</span><span class="contact__caret">_</span></h2>
+        <p class="contact__sub">Un site, une idée, un univers à coder ? L'accolade est ouverte.</p>
+        <a class="contact__cta" href="mailto:contact@code-avec-jason.dev">
+          <span class="contact__cta-brace" aria-hidden="true">{</span>
+          Démarrer un projet
+          <span class="contact__cta-brace" aria-hidden="true">}</span>
+        </a>
+        <p class="contact__signature">CODE avec JASON — <strong>WEB • IA • 3D • DATA</strong></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <img src="assets/logo-code-avec-jason.jpg" alt="Logo CODE AVEC JASON" class="site-footer__logo">
+    <p class="site-footer__line">WEB <i>•</i> IA <i>•</i> 3D <i>•</i> DATA</p>
+    <p class="site-footer__copy">© <span id="year"></span> CODE AVEC JASON — Identité visuelle officielle préservée.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
