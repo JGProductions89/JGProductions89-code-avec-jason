@@ -194,14 +194,33 @@
     <!-- ================= CONTACT ================= -->
     <section class="contact" id="contact">
       <div class="contact__frame reveal">
+        <div class="contact__corner contact__corner--tl" aria-hidden="true">{</div>
+        <div class="contact__corner contact__corner--br" aria-hidden="true">}</div>
         <p class="contact__kicker">{ prochaine ligne de code }</p>
         <h2 class="contact__title">Écrivons la suite<br><span class="grad-blue">ensemble</span><span class="contact__caret">_</span></h2>
+
+        <div class="terminal" aria-hidden="true">
+          <div class="terminal__bar">
+            <span class="terminal__dot terminal__dot--r"></span>
+            <span class="terminal__dot terminal__dot--y"></span>
+            <span class="terminal__dot terminal__dot--g"></span>
+            <span class="terminal__title">jason@code-avec-jason : ~/projets</span>
+          </div>
+          <div class="terminal__body">
+            <p class="terminal__line"><span class="terminal__prompt">$</span> <span id="typedLine"></span><span class="terminal__cursor">▊</span></p>
+          </div>
+        </div>
+
         <p class="contact__sub">Un site, une idée, un univers à coder ? L'accolade est ouverte.</p>
         <a class="contact__cta" href="mailto:jgproductions_inc@hotmail.com">
           <span class="contact__cta-brace" aria-hidden="true">{</span>
           Démarrer un projet
           <span class="contact__cta-brace" aria-hidden="true">}</span>
         </a>
+        <p class="contact__email">
+          <a href="mailto:jgproductions_inc@hotmail.com" class="contact__email-link">jgproductions_inc@hotmail.com</a>
+          <button type="button" id="copyEmail" aria-label="Copier l'adresse email">Copier</button>
+        </p>
         <p class="contact__signature">CODE avec JASON — <strong>WEB • IA • 3D • DATA</strong></p>
       </div>
     </section>

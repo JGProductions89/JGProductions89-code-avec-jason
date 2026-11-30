@@ -270,6 +270,101 @@
     revealables.forEach((el) => el.classList.add("is-visible", "is-drawn"));
   }
 
+  /* ---------------- Spotlight suiveur des cartes expertises ---------------- */
+  if (!window.matchMedia("(hover: none)").matches) {
+    document.querySelectorAll(".xp-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+
+  /* ---------------- Terminal : frappe animée ---------------- */
+  const typedEl = document.getElementById("typedLine");
+  if (typedEl) {
+    const LINES = [
+      'const projet = new Collaboration("vous", "jason");',
+      'projet.statut = "ouvert"; // { WEB, IA, 3D, DATA }',
+      'await projet.envoyerIdée("jgproductions_inc@hotmail.com");'
+    ];
+    let lineIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    const renderLine = () => {
+      typedEl.textContent = LINES[lineIndex].slice(0, charIndex);
+    };
+
+    const typeLoop = () => {
+      const current = LINES[lineIndex];
+      if (!deleting) {
+        charIndex++;
+        renderLine();
+        if (charIndex >= current.length) {
+          deleting = true;
+          setTimeout(typeLoop, 2600);
+          return;
+        }
+        setTimeout(typeLoop, 38 + Math.random() * 40);
+      } else {
+        charIndex -= 3;
+        if (charIndex <= 0) {
+          charIndex = 0;
+          deleting = false;
+          lineIndex = (lineIndex + 1) % LINES.length;
+        }
+        renderLine();
+        setTimeout(typeLoop, charIndex === 0 ? 350 : 16);
+      }
+    };
+
+    if (prefersReduced) {
+      typedEl.textContent = LINES[0];
+    } else if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          io.disconnect();
+          setTimeout(typeLoop, 500);
+        }
+      }, { threshold: 0.4 });
+      io.observe(typedEl);
+    } else {
+      typedEl.textContent = LINES[0];
+    }
+  }
+
+  /* ---------------- Copie de l'email ---------------- */
+  const copyBtn = document.getElementById("copyEmail");
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const email = "jgproductions_inc@hotmail.com";
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(email);
+        } else {
+          const tmp = document.createElement("textarea");
+          tmp.value = email;
+          tmp.style.position = "fixed";
+          tmp.style.opacity = "0";
+          document.body.appendChild(tmp);
+          tmp.select();
+          document.execCommand("copy");
+          tmp.remove();
+        }
+        copyBtn.textContent = "Copié ✓";
+        copyBtn.classList.add("is-copied");
+      } catch (err) {
+        copyBtn.textContent = "Erreur";
+      }
+      setTimeout(() => {
+        copyBtn.textContent = "Copier";
+        copyBtn.classList.remove("is-copied");
+      }, 2200);
+    });
+  }
+
   /* ---------------- Parallaxe légère du hero ---------------- */
   const composition = document.getElementById("heroComposition");
   if (composition && !prefersReduced && !window.matchMedia("(hover: none)").matches) {
