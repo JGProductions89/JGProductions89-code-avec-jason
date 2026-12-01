@@ -1184,6 +1184,11 @@ body[data-accent="violet"] .signature__logo { transform: scale(1.04) rotate(1deg
   box-shadow: 0 0 20px rgba(255, 0, 40, 0.35), 0 0 42px rgba(255, 0, 40, 0.18);
 }
 .social-link--youtube svg { color: #ff0033; filter: drop-shadow(0 0 6px rgba(255, 0, 40, 0.5)); }
+.social-link--github:hover {
+  border-color: rgba(0, 162, 255, 0.6);
+  box-shadow: 0 0 20px rgba(0, 162, 255, 0.35), 0 0 42px rgba(0, 162, 255, 0.18);
+}
+.social-link--github svg { color: var(--bleu); filter: drop-shadow(0 0 6px rgba(0, 162, 255, 0.5)); }
 .site-footer__line i { font-style: normal; color: var(--bleu); }
 .site-footer__line i:nth-of-type(even) { color: var(--violet); }
 .site-footer__copy {
@@ -1344,6 +1349,7 @@ body.theme-light #copyEmail:hover { color: var(--blanc); }
 
 body.theme-light .site-footer { background: rgba(242, 243, 247, 0.92); }
 body.theme-light .social-link--youtube svg { color: #e60022; }
+body.theme-light .social-link--github svg { color: #0072cc; }
 body.theme-light .site-footer__copy { color: rgba(11, 11, 20, 0.45); }
 body.theme-light .site-footer__line { color: rgba(11, 11, 20, 0.9); }
 
