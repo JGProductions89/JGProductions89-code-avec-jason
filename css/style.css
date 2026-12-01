@@ -692,11 +692,13 @@ body[data-accent="violet"] .signature__logo { transform: scale(1.04) rotate(1deg
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  align-items: stretch;
   gap: 22px;
 }
 
 .xp-card {
   position: relative;
+  height: 100%;
   padding: 30px 26px 26px;
   border-radius: 18px;
   background: linear-gradient(160deg, rgba(255,255,255,0.035), rgba(255,255,255,0.01));
@@ -1065,14 +1067,14 @@ body[data-accent="violet"] .signature__logo { transform: scale(1.04) rotate(1deg
 
 .reveal {
   opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transform: translateY(14px);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
 }
 .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-.expertises__grid .reveal:nth-child(2) { transition-delay: 0.1s; }
-.expertises__grid .reveal:nth-child(3) { transition-delay: 0.2s; }
-.expertises__grid .reveal:nth-child(4) { transition-delay: 0.3s; }
+.expertises__grid .reveal:nth-child(2) { transition-delay: 0.08s; }
+.expertises__grid .reveal:nth-child(3) { transition-delay: 0.16s; }
+.expertises__grid .reveal:nth-child(4) { transition-delay: 0.24s; }
 
 /* ---------------- Toggle thème ---------------- */
 
