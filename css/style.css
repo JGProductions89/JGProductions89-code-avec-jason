@@ -20,7 +20,9 @@
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+
+section[id] { scroll-margin-top: 92px; }
 
 body {
   background: var(--noir);
@@ -84,7 +86,42 @@ body[data-accent="violet"] .lighting__glow--blue { opacity: 0.07; }
   justify-content: space-between;
   padding: 16px clamp(20px, 5vw, 56px);
   transition: background 0.4s var(--ease), padding 0.4s var(--ease), border-color 0.4s var(--ease), box-shadow 0.4s var(--ease);
-  border-bottom: 1px solid transparent;
+  border-bottom: none;
+}
+
+/* Séparation fluide d'avec le hero : voile dégradé permanent + filet lumineux */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg,
+    rgba(4, 4, 7, 0.92) 0%,
+    rgba(4, 4, 7, 0.6) 55%,
+    rgba(4, 4, 7, 0) 100%);
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+.site-header.is-scrolled::before { opacity: 0; }
+
+.site-header::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg,
+    transparent 0%,
+    rgba(0, 162, 255, 0.55) 22%,
+    rgba(179, 0, 255, 0.55) 78%,
+    transparent 100%);
+  opacity: 0.35;
+  filter: drop-shadow(0 0 6px rgba(0, 162, 255, 0.35));
+  transition: opacity 0.5s var(--ease), filter 0.5s var(--ease);
+  pointer-events: none;
+}
+.site-header.is-scrolled::after {
+  opacity: 0.9;
+  filter: drop-shadow(0 0 10px rgba(0, 162, 255, 0.6)) drop-shadow(0 0 20px rgba(179, 0, 255, 0.4));
 }
 .site-header.is-scrolled {
   background: rgba(4, 4, 7, 0.78);
@@ -1136,6 +1173,12 @@ body.theme-light .lighting__grid {
     linear-gradient(90deg, rgba(11, 11, 20, 0.05) 1px, transparent 1px);
 }
 
+body.theme-light .site-header::before {
+  background: linear-gradient(180deg,
+    rgba(242, 243, 247, 0.92) 0%,
+    rgba(242, 243, 247, 0.6) 55%,
+    rgba(242, 243, 247, 0) 100%);
+}
 body.theme-light .site-header.is-scrolled {
   background: rgba(242, 243, 247, 0.85);
   box-shadow: 0 12px 40px rgba(11, 11, 20, 0.12);
