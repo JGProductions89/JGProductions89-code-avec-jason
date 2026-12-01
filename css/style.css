@@ -1155,6 +1155,35 @@ body[data-accent="violet"] .signature__logo { transform: scale(1.04) rotate(1deg
   font-size: 0.85rem;
   margin-bottom: 12px;
 }
+
+.site-footer__social {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--bordure);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  color: var(--gris);
+  transition: color 0.35s var(--ease), border-color 0.35s var(--ease), box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.social-link:hover {
+  transform: translateY(-3px);
+  color: var(--blanc);
+}
+.social-link--youtube:hover {
+  border-color: rgba(255, 0, 40, 0.6);
+  box-shadow: 0 0 20px rgba(255, 0, 40, 0.35), 0 0 42px rgba(255, 0, 40, 0.18);
+}
+.social-link--youtube svg { color: #ff0033; filter: drop-shadow(0 0 6px rgba(255, 0, 40, 0.5)); }
 .site-footer__line i { font-style: normal; color: var(--bleu); }
 .site-footer__line i:nth-of-type(even) { color: var(--violet); }
 .site-footer__copy {
@@ -1314,6 +1343,7 @@ body.theme-light #copyEmail { color: rgba(11, 11, 20, 0.6); }
 body.theme-light #copyEmail:hover { color: var(--blanc); }
 
 body.theme-light .site-footer { background: rgba(242, 243, 247, 0.92); }
+body.theme-light .social-link--youtube svg { color: #e60022; }
 body.theme-light .site-footer__copy { color: rgba(11, 11, 20, 0.45); }
 body.theme-light .site-footer__line { color: rgba(11, 11, 20, 0.9); }
 
