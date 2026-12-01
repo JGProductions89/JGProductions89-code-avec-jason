@@ -297,6 +297,118 @@
     revealables.forEach((el) => el.classList.add("is-visible", "is-drawn"));
   }
 
+  /* ---------------- Terminal interactif (mode réel) ---------------- */
+  const outputEl = document.getElementById("terminalOutput");
+  const inputEl = document.getElementById("terminalInput");
+  const formEl = document.getElementById("terminalForm");
+  const demoLineEl = document.getElementById("demoLine");
+  const terminalBox = document.querySelector(".terminal");
+
+  if (outputEl && inputEl && formEl) {
+    const history = [];
+    let historyIndex = 0;
+    let welcomed = false;
+
+    const print = (text, variant) => {
+      const p = document.createElement("p");
+      p.className = "terminal__out" + (variant ? ` terminal__out--${variant}` : "");
+      p.textContent = text;
+      outputEl.appendChild(p);
+      while (outputEl.children.length > 40) outputEl.removeChild(outputEl.firstChild);
+      outputEl.scrollTop = outputEl.scrollHeight;
+    };
+
+    const COMMANDS = {
+      help: () => {
+        print("Commandes disponibles :");
+        print("web      → expertise WEB", "cmd");
+        print("ia       → expertise IA", "cmd");
+        print("3d       → expertise 3D", "cmd");
+        print("contact  → coordonnées", "cmd");
+        print("theme    → bascule clair / sombre", "cmd");
+        print("whoami   → qui êtes-vous ?", "cmd");
+        print("clear    → efface la console", "cmd");
+      },
+      web: () => {
+        print("WEB — Sites et applications modernes, rapides et accessibles.");
+        print("Interfaces sur mesure, animations maîtrisées, UX soignée.", "ok");
+      },
+      ia: () => {
+        print("IA — Assistants, agents, automatisation, modèles génératifs.", "ok");
+      },
+      "3d": () => {
+        print("3D — WebGL, scènes interactives, univers immersifs temps réel.", "ok");
+      },
+      contact: () => {
+        print("Email : jgproductions_inc@hotmail.com", "ok");
+        print("(le bouton « Copier » se trouve sous le terminal)");
+      },
+      whoami: () => print("visiteur curieux — bienvenue dans l'univers de Jason { }", "ok"),
+      jason: () => print("Jason dit : l'accolade est toujours ouverte { }", "ok"),
+      clear: () => { outputEl.innerHTML = ""; },
+      theme: () => {
+        const next = body.classList.contains("theme-light") ? "dark" : "light";
+        applyTheme(next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+        print(next === "light" ? "Thème appliqué : lumière éclair ☀" : "Thème appliqué : noir profond ☾", "ok");
+      }
+    };
+
+    const run = (raw) => {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      print("PS C:\\Users\\Jason\\projets> " + raw, "echo");
+      if (COMMANDS[cmd]) {
+        COMMANDS[cmd]();
+      } else {
+        print(`Commande inconnue : "${cmd}" — tapez "help".`, "err");
+      }
+    };
+
+    formEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const value = inputEl.value;
+      if (value.trim()) {
+        history.push(value);
+        historyIndex = history.length;
+      }
+      run(value);
+      inputEl.value = "";
+    });
+
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (history.length && historyIndex > 0) {
+          historyIndex--;
+          inputEl.value = history[historyIndex];
+        }
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (historyIndex < history.length - 1) {
+          historyIndex++;
+          inputEl.value = history[historyIndex];
+        } else {
+          historyIndex = history.length;
+          inputEl.value = "";
+        }
+      }
+    });
+
+    const startSession = () => {
+      demoActive = false;
+      if (demoLineEl) demoLineEl.style.display = "none";
+      if (!welcomed) {
+        welcomed = true;
+        print("Bienvenue dans le terminal CODE AVEC JASON.", "ok");
+        print('Tapez "help" pour la liste des commandes.');
+      }
+    };
+
+    inputEl.addEventListener("focus", startSession);
+    if (terminalBox) terminalBox.addEventListener("click", () => inputEl.focus());
+  }
+
   /* ---------------- Spotlight suiveur des cartes expertises ---------------- */
   if (!window.matchMedia("(hover: none)").matches) {
     document.querySelectorAll(".xp-card").forEach((card) => {
@@ -309,6 +421,7 @@
   }
 
   /* ---------------- Terminal : frappe animée ---------------- */
+  let demoActive = true;
   const typedEl = document.getElementById("typedLine");
   if (typedEl) {
     const LINES = [
@@ -346,6 +459,7 @@
     };
 
     const typeLoop = () => {
+      if (!demoActive) return;
       const current = LINES[lineIndex];
       if (!deleting) {
         charIndex++;

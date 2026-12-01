@@ -1007,7 +1007,63 @@ body[data-accent="violet"] .signature__logo { transform: scale(1.04) rotate(1deg
 .terminal__controls span { transition: color 0.3s var(--ease); }
 .terminal__controls-close:hover { color: #ff5f56; }
 
-.terminal__body { padding: 18px 16px; }
+.terminal__body { padding: 18px 16px 14px; }
+
+.terminal__output {
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(179, 0, 255, 0.4) transparent;
+}
+.terminal__out {
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 1.7vw, 0.8rem);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.75);
+  animation: out-in 0.25s var(--ease);
+}
+.terminal__out--echo { color: var(--bleu); }
+.terminal__out--cmd { color: #ffd75e; padding-left: 14px; }
+.terminal__out--err { color: #ff6b6b; }
+.terminal__out--ok { color: #9be89b; }
+@keyframes out-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.terminal__input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.terminal__input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: clamp(0.72rem, 1.8vw, 0.85rem);
+  color: var(--blanc);
+  caret-color: var(--violet);
+  padding: 2px 0;
+}
+.terminal__input::placeholder { color: rgba(255, 255, 255, 0.25); }
+.terminal__input:focus ~ .terminal__cursor { opacity: 1; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
 .terminal__line {
   font-family: var(--font-mono);
   font-size: clamp(0.72rem, 1.8vw, 0.85rem);
