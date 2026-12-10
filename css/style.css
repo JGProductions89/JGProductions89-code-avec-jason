@@ -1408,6 +1408,102 @@ body.theme-light .site-footer__line { color: rgba(11, 11, 20, 0.9); }
   .site-header__avec { display: none; }
 }
 
+/* ---------------- Curseur personnalisé ---------------- */
+
+@media (pointer: fine) {
+
+  body.custom-cursor,
+  body.custom-cursor a,
+  body.custom-cursor button,
+  body.custom-cursor .btn,
+  body.custom-cursor .card {
+    cursor: none;
+  }
+}
+
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  background: #00e5ff;
+  border-radius: 50%;
+  box-shadow: 0 0 12px rgba(0, 229, 255, 0.9), 0 0 28px rgba(179, 0, 255, 0.35);
+  pointer-events: none;
+  z-index: 99999;
+  transform: translate(-50%, -50%);
+  will-change: transform;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 2px solid rgba(0, 162, 255, 0.6);
+  border-radius: 50%;
+  box-shadow: 0 0 24px rgba(179, 0, 255, 0.25), inset 0 0 12px rgba(0, 162, 255, 0.12);
+  pointer-events: none;
+  z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition:
+    width 0.25s var(--ease),
+    height 0.25s var(--ease),
+    border-color 0.25s ease,
+    background 0.25s ease,
+    opacity 0.3s ease;
+  will-change: transform;
+  opacity: 0;
+}
+
+body.cursor-ready .cursor-dot,
+body.cursor-ready .cursor-ring {
+  opacity: 1;
+}
+
+.cursor-ring.hover {
+  width: 70px;
+  height: 70px;
+  border-color: rgba(179, 0, 255, 0.9);
+  background: rgba(0, 162, 255, 0.1);
+}
+
+.cursor-ring.active {
+  width: 30px;
+  height: 30px;
+  border-color: #00e5ff;
+}
+
+body.theme-light .cursor-dot {
+  background: #0091b8;
+  box-shadow: 0 0 10px rgba(0, 162, 255, 0.7);
+}
+body.theme-light .cursor-ring {
+  border-color: rgba(0, 110, 170, 0.65);
+  box-shadow: 0 0 18px rgba(0, 162, 255, 0.3);
+}
+body.theme-light .cursor-ring.hover {
+  border-color: rgba(150, 0, 200, 0.85);
+}
+
+@media (max-width: 992px), (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none;
+  }
+}
+
+/* ---------------- Effet magnétique ---------------- */
+
+.magnetic-btn {
+  transition: transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+  will-change: transform;
+}
+
 /* ---------------- Accessibilité : mouvement réduit ---------------- */
 
 @media (prefers-reduced-motion: reduce) {

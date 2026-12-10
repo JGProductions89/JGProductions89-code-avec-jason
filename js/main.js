@@ -527,6 +527,81 @@
     });
   }
 
+  /* ---------------- Curseur personnalisé + effet magnétique ---------------- */
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+
+  if (!prefersReduced && finePointer) {
+    const dot = document.querySelector(".cursor-dot");
+    const ring = document.querySelector(".cursor-ring");
+
+    if (dot && ring) {
+      body.classList.add("custom-cursor");
+
+      let mouseX = -100;
+      let mouseY = -100;
+      let ringX = -100;
+      let ringY = -100;
+      let cursorStarted = false;
+
+      const placeRing = () => {
+        ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+      };
+
+      document.addEventListener("mousemove", (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+        if (!cursorStarted) {
+          cursorStarted = true;
+          ringX = mouseX;
+          ringY = mouseY;
+          placeRing();
+          body.classList.add("cursor-ready");
+        }
+      }, { passive: true });
+
+      const animateCursor = () => {
+        ringX += (mouseX - ringX) * 0.12;
+        ringY += (mouseY - ringY) * 0.12;
+        if (Math.abs(mouseX - ringX) > 0.05 || Math.abs(mouseY - ringY) > 0.05) {
+          placeRing();
+        }
+        requestAnimationFrame(animateCursor);
+      };
+      requestAnimationFrame(animateCursor);
+
+      document.documentElement.addEventListener("mouseleave", () => {
+        body.classList.remove("cursor-ready");
+      });
+      document.documentElement.addEventListener("mouseenter", () => {
+        if (cursorStarted) body.classList.add("cursor-ready");
+      });
+
+      const hoverElements = document.querySelectorAll(
+        "a, button, .btn, .card, .project-card, .xp-card, .sig-card, .brace, .sig-brace"
+      );
+      hoverElements.forEach((el) => {
+        el.addEventListener("mouseenter", () => ring.classList.add("hover"));
+        el.addEventListener("mouseleave", () => ring.classList.remove("hover"));
+      });
+
+      document.addEventListener("mousedown", () => ring.classList.add("active"));
+      document.addEventListener("mouseup", () => ring.classList.remove("active"));
+
+      document.querySelectorAll(".magnetic-btn").forEach((btn) => {
+        btn.addEventListener("mousemove", (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+        });
+        btn.addEventListener("mouseleave", () => {
+          btn.style.transform = "translate(0, 0)";
+        });
+      });
+    }
+  }
+
   /* ---------------- Parallaxe légère du hero ---------------- */
   const composition = document.getElementById("heroComposition");
   if (composition && !prefersReduced && !window.matchMedia("(hover: none)").matches) {
