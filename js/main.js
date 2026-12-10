@@ -62,9 +62,41 @@
       link.classList.toggle("is-active", currentId === link.getAttribute("href").slice(1));
     });
   };
+  let scrollRaf = null;
+  const scheduleScroll = () => {
+    if (scrollRaf) return;
+    scrollRaf = requestAnimationFrame(() => {
+      scrollRaf = null;
+      onScroll();
+    });
+  };
   onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", onScroll, { passive: true });
+  window.addEventListener("scroll", scheduleScroll, { passive: true });
+  window.addEventListener("resize", scheduleScroll, { passive: true });
+
+  /* ---------------- Menu mobile ---------------- */
+  const navToggle = document.getElementById("navToggle");
+  const mobileNav = document.getElementById("mobileNav");
+
+  const setMenu = (open) => {
+    if (!navToggle || !mobileNav) return;
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Fermer le menu de navigation" : "Ouvrir le menu de navigation");
+    mobileNav.hidden = !open;
+  };
+
+  if (navToggle && mobileNav) {
+    navToggle.addEventListener("click", () => setMenu(mobileNav.hidden));
+    mobileNav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => setMenu(false));
+    });
+  }
+
+  /* ---------------- Hint hero adapté au tactile ---------------- */
+  const heroHint = document.getElementById("heroHint");
+  if (heroHint && window.matchMedia("(hover: none)").matches) {
+    heroHint.textContent = "Touchez une accolade pour ouvrir l'univers.";
+  }
 
   /* ---------------- Particules + lignes de code ---------------- */
   const canvas = document.getElementById("particles");
@@ -187,12 +219,24 @@
 
     window.__setHeroAccent = (value) => {
       accent = value;
-      if (value === "none") start(); else start();
+      start();
     };
 
-    window.addEventListener("resize", resize);
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 180);
+    }, { passive: true });
     resize();
     start();
+
+    if ("IntersectionObserver" in window) {
+      const heroObserver = new IntersectionObserver((entries) => {
+        entries[0].isIntersecting ? start() : stop();
+      }, { threshold: 0 });
+      heroObserver.observe(canvas);
+    }
+
     document.addEventListener("visibilitychange", () => {
       document.hidden ? stop() : start();
     });
@@ -235,7 +279,7 @@
     brace.addEventListener("blur", deactivate);
 
     brace.addEventListener("click", (e) => {
-      const targetId = accentValue === "blue" ? "#expertises" : "#expertises";
+      const targetId = "#expertises";
       const isOpen = panel && panel.classList.contains("is-open");
       const isTouch = window.matchMedia("(hover: none)").matches;
 
@@ -267,6 +311,12 @@
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
+      if (navToggle && mobileNav && !mobileNav.hidden) {
+        setMenu(false);
+        navToggle.focus();
+        return;
+      }
+      const lastBrace = document.querySelector(".brace.is-active, .sig-brace.is-active");
       document.querySelectorAll(".sig-panel.is-open").forEach((p) => p.classList.remove("is-open"));
       document.querySelectorAll(".brace.is-active, .sig-brace.is-active").forEach((b) => {
         b.classList.remove("is-active");
@@ -275,6 +325,7 @@
         if (lbl) lbl.classList.remove("is-visible");
       });
       setAccent("none");
+      if (lastBrace) lastBrace.focus();
     }
   });
 
@@ -556,17 +607,30 @@
           placeRing();
           document.documentElement.classList.add("custom-cursor-ready");
         }
+        startCursorLoop();
       }, { passive: true });
+
+      let cursorRaf = null;
+      let idleFrames = 0;
 
       const animateCursor = () => {
         ringX += (mouseX - ringX) * 0.12;
         ringY += (mouseY - ringY) * 0.12;
         if (Math.abs(mouseX - ringX) > 0.05 || Math.abs(mouseY - ringY) > 0.05) {
           placeRing();
+          idleFrames = 0;
+        } else {
+          idleFrames++;
         }
-        requestAnimationFrame(animateCursor);
+        cursorRaf = idleFrames < 60 ? requestAnimationFrame(animateCursor) : null;
       };
-      requestAnimationFrame(animateCursor);
+
+      const startCursorLoop = () => {
+        if (!cursorRaf) {
+          idleFrames = 0;
+          cursorRaf = requestAnimationFrame(animateCursor);
+        }
+      };
 
       document.documentElement.addEventListener("mouseleave", () => {
         document.documentElement.classList.remove("custom-cursor-ready");
