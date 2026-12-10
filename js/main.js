@@ -535,8 +535,6 @@
     const ring = document.querySelector(".cursor-ring");
 
     if (dot && ring) {
-      body.classList.add("custom-cursor");
-
       let mouseX = -100;
       let mouseY = -100;
       let ringX = -100;
@@ -544,19 +542,19 @@
       let cursorStarted = false;
 
       const placeRing = () => {
-        ring.style.transform = `translate(${ringX}px, ${ringY}px) translate(-50%, -50%)`;
+        ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
       };
 
       document.addEventListener("mousemove", (e) => {
         mouseX = e.clientX;
         mouseY = e.clientY;
-        dot.style.transform = `translate(${mouseX}px, ${mouseY}px) translate(-50%, -50%)`;
+        dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
         if (!cursorStarted) {
           cursorStarted = true;
           ringX = mouseX;
           ringY = mouseY;
           placeRing();
-          body.classList.add("cursor-ready");
+          document.documentElement.classList.add("custom-cursor-ready");
         }
       }, { passive: true });
 
@@ -571,18 +569,26 @@
       requestAnimationFrame(animateCursor);
 
       document.documentElement.addEventListener("mouseleave", () => {
-        body.classList.remove("cursor-ready");
+        document.documentElement.classList.remove("custom-cursor-ready");
       });
       document.documentElement.addEventListener("mouseenter", () => {
-        if (cursorStarted) body.classList.add("cursor-ready");
+        if (cursorStarted) document.documentElement.classList.add("custom-cursor-ready");
       });
 
       const hoverElements = document.querySelectorAll(
-        "a, button, .btn, .card, .project-card, .xp-card, .sig-card, .brace, .sig-brace"
+        "a, button, .btn, .card, .project-card, .xp-card, .sig-card"
       );
       hoverElements.forEach((el) => {
         el.addEventListener("mouseenter", () => ring.classList.add("hover"));
         el.addEventListener("mouseleave", () => ring.classList.remove("hover"));
+      });
+
+      document.querySelectorAll(".brace, .sig-brace").forEach((el) => {
+        el.addEventListener("mouseenter", () => {
+          ring.classList.remove("hover");
+          ring.classList.add("brace-hover");
+        });
+        el.addEventListener("mouseleave", () => ring.classList.remove("brace-hover"));
       });
 
       document.addEventListener("mousedown", () => ring.classList.add("active"));

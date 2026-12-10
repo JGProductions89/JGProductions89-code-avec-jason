@@ -1412,11 +1412,8 @@ body.theme-light .site-footer__line { color: rgba(11, 11, 20, 0.9); }
 
 @media (pointer: fine) {
 
-  body.custom-cursor,
-  body.custom-cursor a,
-  body.custom-cursor button,
-  body.custom-cursor .btn,
-  body.custom-cursor .card {
+  .custom-cursor-ready,
+  .custom-cursor-ready * {
     cursor: none;
   }
 }
@@ -1455,13 +1452,14 @@ body.theme-light .site-footer__line { color: rgba(11, 11, 20, 0.9); }
     height 0.25s var(--ease),
     border-color 0.25s ease,
     background 0.25s ease,
+    box-shadow 0.25s ease,
     opacity 0.3s ease;
   will-change: transform;
   opacity: 0;
 }
 
-body.cursor-ready .cursor-dot,
-body.cursor-ready .cursor-ring {
+html.custom-cursor-ready .cursor-dot,
+html.custom-cursor-ready .cursor-ring {
   opacity: 1;
 }
 
@@ -1476,6 +1474,18 @@ body.cursor-ready .cursor-ring {
   width: 30px;
   height: 30px;
   border-color: #00e5ff;
+}
+
+.cursor-ring.brace-hover {
+  width: 90px;
+  height: 90px;
+  border-color: #00a2ff;
+  background: transparent;
+  box-shadow:
+    0 0 20px rgba(0, 162, 255, 0.8),
+    0 0 40px rgba(179, 0, 255, 0.5);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
 }
 
 body.theme-light .cursor-dot {
